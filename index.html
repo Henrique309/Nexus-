@@ -2,7 +2,15 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080c14">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Nexus Agenda">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
 <title>Agenda Nexus</title>
 <meta name="claude:search" content="Agenda pessoal em português com calendário mensal, visão semanal e lista de próximos compromissos. Permite criar, editar, concluir e excluir eventos com categorias, prioridade e busca. Visual escuro e tecnológico com realces em ciano. Também pode ser chamada de planner, calendário ou organizador de tarefas.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -307,6 +315,67 @@ h1,h2,h3{text-wrap:balance}
   </div>
 </div>
 
+
+<style>
+/* Nexus interface refresh */
+:root{
+  --bg:#070b13;--panel:#0d1421;--panel2:#121d2d;--line:#23334c;
+  --text:#edf5ff;--muted:#91a2bd;--accent:#54e6f2;--accent2:#9b8cff;
+}
+body{background-image:radial-gradient(ellipse at 15% 0%,rgba(84,230,242,.10),transparent 34%),radial-gradient(ellipse at 90% 12%,rgba(155,140,255,.09),transparent 30%),linear-gradient(rgba(84,230,242,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(84,230,242,.025) 1px,transparent 1px);background-size:auto,auto,34px 34px,34px 34px}
+.card{background:linear-gradient(145deg,rgba(17,29,46,.96),rgba(9,15,26,.98));border-color:rgba(126,163,204,.18);box-shadow:0 12px 34px rgba(0,0,0,.18);backdrop-filter:blur(14px)}
+.logo{background:linear-gradient(145deg,rgba(84,230,242,.16),rgba(155,140,255,.12));border-color:rgba(84,230,242,.7)}
+.primary{background:linear-gradient(110deg,#54e6f2,#8bdcff);box-shadow:0 0 24px rgba(84,230,242,.22)}
+.seg button[aria-selected="true"]{background:linear-gradient(110deg,#54e6f2,#8bdcff)}
+.nx-ai-launch{position:fixed;right:20px;bottom:20px;z-index:30;display:flex;align-items:center;gap:10px;background:linear-gradient(115deg,#54e6f2,#9b8cff);color:#07111b;border:1px solid #a6f8ff;border-radius:16px;padding:13px 18px;font-weight:800;box-shadow:0 12px 36px #0009,0 0 30px #54e6f244;transition:transform .2s,box-shadow .2s}
+.nx-ai-launch:hover{transform:translateY(-3px);box-shadow:0 16px 42px #000b,0 0 34px #54e6f266}
+.nx-ai-launch .spark{font-size:19px}
+.nx-ai-panel{position:fixed;right:20px;bottom:86px;width:min(430px,calc(100vw - 28px));height:min(650px,calc(100vh - 112px));z-index:31;background:linear-gradient(160deg,#101b2b,#080e18);border:1px solid rgba(84,230,242,.55);border-radius:22px;box-shadow:0 24px 80px #000c,0 0 40px #54e6f21a;display:none;flex-direction:column;overflow:hidden;backdrop-filter:blur(20px)}
+.nx-ai-panel.open{display:flex;animation:nxIn .22s ease-out}
+@keyframes nxIn{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+.nx-ai-head{padding:17px 18px;background:linear-gradient(110deg,rgba(84,230,242,.13),rgba(155,140,255,.12));border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
+.nx-ai-brand{display:flex;align-items:center;gap:11px}
+.nx-ai-avatar{width:38px;height:38px;display:grid;place-items:center;border-radius:13px;background:linear-gradient(135deg,#54e6f2,#9b8cff);color:#08111b;font-size:19px;font-weight:900;box-shadow:0 0 20px #54e6f244}
+.nx-ai-head b{color:#eafcff;font-size:14px;letter-spacing:.02em}
+.nx-ai-status{display:flex;align-items:center;gap:6px;font-size:10px;color:#9db1c9;margin-top:4px}
+.nx-ai-status i{width:7px;height:7px;border-radius:50%;background:#5be6a8;box-shadow:0 0 9px #5be6a8}
+.nx-ai-close{background:#172438;border:1px solid #30435e;border-radius:9px;padding:6px 10px;color:#c6d5e9}
+.nx-ai-messages{padding:16px;display:flex;flex-direction:column;gap:11px;overflow:auto;flex:1;scroll-behavior:smooth}
+.nx-ai-msg{max-width:92%;padding:11px 13px;border-radius:14px;font-size:13px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+.nx-ai-msg.bot{background:linear-gradient(145deg,#17263a,#121e30);border:1px solid #2b405c;align-self:flex-start;border-bottom-left-radius:5px}
+.nx-ai-msg.user{background:linear-gradient(120deg,#164454,#263b61);border:1px solid #39778a;align-self:flex-end;border-bottom-right-radius:5px}
+.nx-ai-quick{display:flex;gap:7px;flex-wrap:wrap;padding:0 15px 12px}
+.nx-ai-quick button{background:#142338;border:1px solid #2b405c;color:#b8d7e8;border-radius:999px;padding:7px 10px;font-size:11px}
+.nx-ai-quick button:hover{border-color:var(--accent);color:#eaffff}
+.nx-ai-hint{font-size:10px;color:#8499b6;padding:0 16px 9px;line-height:1.4}
+.nx-ai-compose{padding:12px;border-top:1px solid #263850;display:flex;gap:8px;background:#0a111d}
+.nx-ai-compose input{min-width:0;flex:1;background:#121e30;border:1px solid #30435e;border-radius:12px;padding:12px;color:#edf5ff}
+.nx-ai-compose input:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px #54e6f21c}
+.nx-ai-compose button{background:linear-gradient(110deg,#54e6f2,#9b8cff);color:#07111b;border:0;border-radius:12px;padding:0 16px;font-weight:800}
+@media(max-width:520px){.nx-ai-launch{right:12px;bottom:12px}.nx-ai-panel{right:8px;bottom:70px;width:calc(100vw - 16px);height:min(680px,calc(100vh - 82px));border-radius:18px}}
+</style>
+<button class="nx-ai-launch" id="nxAiLaunch" type="button"><span class="spark">✦</span> Nexus Inteligente</button>
+<section class="nx-ai-panel" id="nxAiPanel" aria-label="Assistente Nexus">
+  <header class="nx-ai-head">
+    <div class="nx-ai-brand"><div class="nx-ai-avatar">N</div><div><b>Assistente Nexus</b><div class="nx-ai-status"><i></i> Organizador pessoal ativo</div></div></div>
+    <button class="nx-ai-close" id="nxAiClose" type="button" aria-label="Fechar assistente">✕</button>
+  </header>
+  <div class="nx-ai-messages" id="nxAiMessages">
+    <div class="nx-ai-msg bot">Olá! Sou o assistente local da Nexus. Só considero compromissos que você cadastrou ou importou. Não invento eventos. Posso ajudar a organizar, localizar e atualizar seus compromissos.\n\nVocê pode escrever naturalmente, por exemplo:\n• Tenho o que amanhã?\n• Marca ensaio para sexta às 19h.\n• Adiciona aula de música dia 18/12 às 14h.\n• O que está pendente esta semana?\n• Concluí a tarefa de matemática.\n\nSe faltar uma informação importante, vou pedir esclarecimento antes de alterar sua agenda.</div>
+  </div>
+  <div class="nx-ai-quick">
+    <button type="button" data-aiquick="O que tenho hoje?">Hoje</button>
+    <button type="button" data-aiquick="O que tenho amanhã?">Amanhã</button>
+    <button type="button" data-aiquick="Mostre minha semana">Minha semana</button>
+    <button type="button" data-aiquick="Quais compromissos estão pendentes?">Pendências</button>
+    <button type="button" data-aiquick="Encontre horários livres hoje">Horários livres</button>
+    <button type="button" data-aiquick="Verifique conflitos na agenda">Conflitos</button>
+    <button type="button" data-aiquick="Faça um resumo da minha agenda">Resumo</button>
+  </div>
+  <div class="nx-ai-hint">Nexus local · usa somente os compromissos cadastrados por você. Confirma novos registros antes de salvar. Sem conexão com IA externa; dados ficam neste navegador/dispositivo.</div>
+  <form class="nx-ai-compose" id="nxAiForm"><input id="nxAiInput" autocomplete="off" placeholder="Ex.: organizar meus compromissos..." aria-label="Mensagem para o Assistente Nexus"><button type="submit">Enviar</button></form>
+</section>
+
 <script>
 (function(){
 const CATS=[
@@ -378,20 +447,7 @@ let armedDel=null,armedTimer=null,showHol=true,showSaint=true;
 let events=[],view='month',cursor=new Date(),selected=iso(new Date()),query='',hidden=new Set(),editId=null;
 const today=()=>iso(new Date());
 
-function seed(){
-  const t=new Date(),d=n=>iso(addDays(t,n));
-  events=[
-    {id:'e1',title:'Reunião de alinhamento semanal',date:d(0),start:'09:30',end:'10:15',cat:'reuniao',prio:'alta',notes:'Exemplo: pauta e metas da semana.',done:false},
-    {id:'e2',title:'Revisar relatório do projeto',date:d(0),start:'11:00',end:'12:30',cat:'trabalho',prio:'media',notes:'',done:false},
-    {id:'e3',title:'Academia',date:d(0),start:'18:30',end:'19:30',cat:'saude',prio:'baixa',notes:'',done:false},
-    {id:'e4',title:'Curso online: módulo 4',date:d(1),start:'20:00',end:'21:30',cat:'estudo',prio:'media',notes:'',done:false},
-    {id:'e5',title:'Consulta de rotina',date:d(2),start:'15:00',end:'16:00',cat:'saude',prio:'alta',notes:'Levar exames anteriores.',done:false},
-    {id:'e6',title:'Entrega da proposta ao cliente',date:d(3),start:'17:00',end:'',cat:'trabalho',prio:'alta',notes:'',done:false},
-    {id:'e7',title:'Jantar com a família',date:d(4),start:'20:00',end:'22:30',cat:'pessoal',prio:'baixa',notes:'',done:false},
-    {id:'e8',title:'Planejamento do mês',date:d(6),start:'10:00',end:'11:00',cat:'trabalho',prio:'media',notes:'',done:false},
-    {id:'e9',title:'Pagar contas',date:d(-1),start:'',end:'',cat:'pessoal',prio:'media',notes:'',done:false}
-  ];
-}
+/* A agenda começa vazia. Só entram compromissos informados pelo usuário ou importados por backup. */
 
 /* Segurança: senha + código; os dados são criptografados (AES-GCM 256) no navegador */
 const SK='agenda-nexus-sec-v2',LK='agenda-nexus-lock-v2',IDLE=5*60*1000;
@@ -407,13 +463,18 @@ const getRec=()=>{try{return JSON.parse(localStorage.getItem(SK))}catch(e){retur
 const getLock=()=>{try{return JSON.parse(localStorage.getItem(LK))||{fails:0,until:0}}catch(e){return{fails:0,until:0}}};
 const setLock=o=>{try{localStorage.setItem(LK,JSON.stringify(o))}catch(e){}};
 function save(){
-  if(!cryptoKey)return;
+  if(!cryptoKey)return Promise.resolve(false);
   const snap=JSON.stringify(events),k=cryptoKey,s=salt;
   saveChain=saveChain.then(async()=>{
     const iv=crypto.getRandomValues(new Uint8Array(12));
     const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},k,te.encode(snap));
-    try{localStorage.setItem(SK,JSON.stringify({v:2,salt:toB64(s),iv:toB64(iv),ct:toB64(ct)}))}catch(e){}
-  }).catch(()=>{});
+    localStorage.setItem(SK,JSON.stringify({v:2,salt:toB64(s),iv:toB64(iv),ct:toB64(ct)}));
+    return true;
+  }).catch(err=>{
+    console.error('Falha ao salvar a Agenda Nexus:',err);
+    return false;
+  });
+  return saveChain;
 }
 function showLock(m){
   mode=m;
@@ -483,7 +544,7 @@ $('#setupForm').addEventListener('submit',async ev=>{
     if(mode==='setup'){
       let ok=false;
       try{const r=localStorage.getItem(KEY);if(r){events=JSON.parse(r);ok=Array.isArray(events)}localStorage.removeItem(KEY)}catch(x){}
-      if(!ok)seed();
+      if(!ok)events=[];
     }
     save();await saveChain;setLock({fails:0,until:0});enter();
   }catch(x){err.textContent='Não foi possível proteger os dados neste navegador.';$('#sBtn').disabled=false}
@@ -621,45 +682,49 @@ function openForm(id,date){
   setTimeout(()=>$('#fTitle').focus(),30);
 }
 const closeForm=()=>$('#ov').classList.remove('open');
-$('#form').addEventListener('submit',ev=>{
+$('#form').addEventListener('submit',async ev=>{
   ev.preventDefault();
   const s=$('#fStart').value,e2=$('#fEnd').value;
   if(s&&e2&&e2<=s){$('#fErr').textContent='O horário de fim precisa ser depois do início.';return}
   const data={title:$('#fTitle').value.trim(),date:$('#fDate').value,start:s,end:e2,cat:$('#fCat').value,prio:$('#fPrio').value,notes:$('#fNotes').value.trim()};
   if(!data.title||!data.date){$('#fErr').textContent='Informe título e data.';return}
-  if(editId){Object.assign(events.find(x=>x.id===editId),data)}
+  const before=JSON.stringify(events);
+  if(editId){const target=events.find(x=>x.id===editId);if(!target)return;Object.assign(target,data)}
   else events.push(Object.assign({id:'e'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),done:false},data));
-  save();selected=data.date;cursor=parse(data.date);closeForm();render();
+  const saved=await save();
+  if(!saved){events=JSON.parse(before);$('#fErr').textContent='Não foi possível salvar. Seus dados anteriores foram preservados.';render();return}
+  selected=data.date;cursor=parse(data.date);closeForm();render();
 });
 $('#fCancel').onclick=closeForm;
-$('#fDel').onclick=()=>{
+$('#fDel').onclick=async()=>{
   if($('#fDel').dataset.armed!=='1'){$('#fDel').dataset.armed='1';$('#fDel').textContent='Confirmar exclusão';setTimeout(()=>{$('#fDel').dataset.armed='';$('#fDel').textContent='Excluir'},3000);return}
-  events=events.filter(x=>x.id!==editId);save();$('#fDel').dataset.armed='';$('#fDel').textContent='Excluir';closeForm();render();
+  const before=JSON.stringify(events);events=events.filter(x=>x.id!==editId);const ok=await save();if(!ok){events=JSON.parse(before);$('#fErr').textContent='Não foi possível salvar a exclusão. O compromisso foi mantido.';render();return}$('#fDel').dataset.armed='';$('#fDel').textContent='Excluir';closeForm();render();
 };
 
 /* Backup */
 $('#backupBtn').onclick=()=>{$('#bTxt').value=JSON.stringify(events);$('#bErr').textContent='';$('#ov2').classList.add('open')};
 $('#bClose').onclick=()=>$('#ov2').classList.remove('open');
 $('#bCopy').onclick=()=>{try{navigator.clipboard.writeText($('#bTxt').value).then(()=>$('#bErr').textContent='Copiado.',()=>{$('#bTxt').select();$('#bErr').textContent='Selecione e copie manualmente.'})}catch(e){$('#bTxt').select();$('#bErr').textContent='Selecione e copie manualmente.'}};
-$('#bImport').onclick=()=>{
+$('#bImport').onclick=async()=>{
   try{
     const a=JSON.parse($('#bTxt').value);
-    if(!Array.isArray(a)||a.some(x=>!x||typeof x.title!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(x.date||'')))throw 0;
-    events=a.map(x=>({id:String(x.id||'e'+Math.random().toString(36).slice(2)),title:x.title,date:x.date,start:x.start||'',end:x.end||'',cat:cat(x.cat).id,prio:['baixa','media','alta'].includes(x.prio)?x.prio:'media',notes:x.notes||'',done:!!x.done}));
-    save();$('#ov2').classList.remove('open');render();
+    if(!Array.isArray(a)||a.some(x=>!x||typeof x.title!=='string'||!x.title.trim()||!/^\d{4}-\d{2}-\d{2}$/.test(x.date||'')||!Number.isFinite(Date.parse(x.date+'T12:00:00'))))throw 0;
+    const before=JSON.stringify(events);
+    events=a.map(x=>({id:String(x.id||'e'+Math.random().toString(36).slice(2)),title:x.title.trim(),date:x.date,start:x.start||'',end:x.end||'',cat:cat(x.cat).id,prio:['baixa','media','alta'].includes(x.prio)?x.prio:'media',notes:x.notes||'',done:!!x.done}));
+    const ok=await save();if(!ok){events=JSON.parse(before);$('#bErr').textContent='Não foi possível salvar a importação. A agenda anterior foi preservada.';return}$('#ov2').classList.remove('open');render();
   }catch(e){$('#bErr').textContent='Backup inválido. Cole o texto JSON completo.'}
 };
 
 /* Eventos da interface */
-document.addEventListener('click',e=>{
+document.addEventListener('click',async e=>{
   const t=e.target.closest('[data-del],[data-toggle],[data-edit],[data-day],[data-cat],[data-v]');if(!t)return;
   if(t.dataset.del){
     const id=t.dataset.del;clearTimeout(armedTimer);
-    if(armedDel===id){events=events.filter(v=>v.id!==id);armedDel=null;save()}
+    if(armedDel===id){const before=JSON.stringify(events);events=events.filter(v=>v.id!==id);armedDel=null;const ok=await save();if(!ok){events=JSON.parse(before);render();return}}
     else{armedDel=id;armedTimer=setTimeout(()=>{armedDel=null;render()},3000)}
     render();return;
   }
-  if(t.dataset.toggle){const x=events.find(v=>v.id===t.dataset.toggle);x.done=!x.done;save();render();return}
+  if(t.dataset.toggle){const before=JSON.stringify(events),x=events.find(v=>v.id===t.dataset.toggle);if(!x)return;x.done=!x.done;const ok=await save();if(!ok)events=JSON.parse(before);render();return}
   if(t.dataset.edit){openForm(t.dataset.edit);return}
   if(t.dataset.cat){hidden.has(t.dataset.cat)?hidden.delete(t.dataset.cat):hidden.add(t.dataset.cat);render();return}
   if(t.dataset.v){view=t.dataset.v;render();return}
@@ -684,6 +749,206 @@ document.addEventListener('keydown',e=>{
 });
 ['ov','ov2'].forEach(id=>$('#'+id).addEventListener('mousedown',e=>{if(e.target.id===id)$('#'+id).classList.remove('open')}));
 
+
+/* Assistente Nexus: interpretação local de intenções e contexto */
+const aiPanel=$('#nxAiPanel'),aiMessages=$('#nxAiMessages'),aiInput=$('#nxAiInput');
+let aiPendingDelete=null,aiPendingCreate=null;
+$('#nxAiLaunch').onclick=()=>{aiPanel.classList.toggle('open');if(aiPanel.classList.contains('open'))aiInput.focus()};
+$('#nxAiClose').onclick=()=>aiPanel.classList.remove('open');
+function aiSay(text,who='bot'){
+  const el=document.createElement('div');el.className='nx-ai-msg '+who;el.textContent=text;aiMessages.appendChild(el);aiMessages.scrollTop=aiMessages.scrollHeight;
+}
+function aiNorm(s){return s.toLocaleLowerCase('pt-BR').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[!?.,;:]/g,' ').replace(/\s+/g,' ').trim()}
+function aiDateFrom(text){
+  const now=new Date();now.setHours(0,0,0,0);const low=aiNorm(text);
+  if(/\bhoje\b/.test(low))return iso(now);
+  if(/\bdepois de amanha\b/.test(low))return iso(addDays(now,2));
+  if(/\bamanha\b/.test(low))return iso(addDays(now,1));
+  if(/\b(semana que vem|proxima semana)\b/.test(low)){const d=addDays(now,7-now.getDay());return iso(d)}
+  let m=low.match(/\b(?:dia\s*)?(\d{1,2})[\/.-](\d{1,2})(?:[\/.-](\d{2,4}))?\b/);
+  if(m){let y=m[3]?Number(m[3]):now.getFullYear();if(y<100)y+=2000;let d=new Date(y,Number(m[2])-1,Number(m[1]));if(d.getDate()===Number(m[1])&&d.getMonth()===Number(m[2])-1){if(!m[3]&&d<now)d.setFullYear(y+1);return iso(d)}}
+  m=low.match(/\bdia\s+(\d{1,2})\b/);
+  if(m){let d=new Date(now.getFullYear(),now.getMonth(),Number(m[1]));if(d<now)d=new Date(now.getFullYear(),now.getMonth()+1,Number(m[1]));if(d.getDate()===Number(m[1]))return iso(d)}
+  const weekdays=['domingo','segunda','terca','quarta','quinta','sexta','sabado'];
+  for(let i=0;i<weekdays.length;i++)if(new RegExp('\\b'+weekdays[i]+'\\b').test(low)){
+    let delta=(i-now.getDay()+7)%7;if(delta===0)delta=7;
+    if(/\b(proxima|que vem)\b/.test(low))delta+=7;
+    return iso(addDays(now,delta));
+  }
+  return null;
+}
+function aiTimeFrom(text){
+  const m=text.match(/\b(?:as?\s*)?([01]?\d|2[0-3])(?:h|:)([0-5]\d)?\b/i);
+  return m?pad(Number(m[1]))+':'+(m[2]||'00'):'';
+}
+function aiCategory(text){
+  const s=aiNorm(text);
+  if(/aula|estudo|prova|curso|licao|escola|faculdade/.test(s))return 'estudo';
+  if(/medic|consulta|dentista|saude|exame|treino/.test(s))return 'saude';
+  if(/reuniao|encontro|conversa/.test(s))return 'reuniao';
+  if(/trabalho|entrega|servico|projeto/.test(s))return 'trabalho';
+  return 'pessoal';
+}
+function aiFindEvent(text){
+  const n=aiNorm(text).replace(/\b(o|a|meu|minha|compromisso|evento|tarefa|de|do|da|para|por favor)\b/g,' ').replace(/\s+/g,' ').trim();
+  if(!n)return null;
+  const matches=events.filter(e=>{const t=aiNorm(e.title);return t.includes(n)||n.includes(t)||n.split(' ').filter(w=>w.length>2&&t.includes(w)).length>=Math.min(2,n.split(' ').filter(w=>w.length>2).length)});
+  return matches.length===1?matches[0]:matches.length>1?matches:null;
+}
+function aiDescribe(e){return `${e.title} — ${parse(e.date).toLocaleDateString('pt-BR')}${e.start?' às '+e.start:''}${e.done?' (concluído)':''}`}
+function aiList(arr,empty='Não encontrei compromissos nesse período.'){
+  if(!arr.length){aiSay(empty);return}
+  aiSay(`Encontrei ${arr.length} compromisso(s):\n`+arr.sort(byTime).map((e,i)=>`${i+1}. ${aiDescribe(e)}${e.prio==='alta'?' · prioridade alta':''}`).join('\n'));
+}
+async function aiCreate(q){
+  const date=aiDateFrom(q),time=aiTimeFrom(q);
+  if(!date){aiSay('Ainda não vou cadastrar nada. Qual é a data exata? Você pode dizer “hoje”, “amanhã”, “sexta-feira” ou “18/12”.');return}
+  let title=q.replace(/^(por favor\s*)?(adicionar|adiciona|adicione|criar|cria|crie|agendar|agenda|marcar|marca|marque|incluir|inclua|colocar|coloca|reservar|reserva|anotar|anota)\s*/i,'');
+  title=title.replace(/\b(?:hoje|amanha|depois de amanha|semana que vem|proxima semana|proxima segunda(?:-feira)?|proxima terca(?:-feira)?|proxima quarta(?:-feira)?|proxima quinta(?:-feira)?|proxima sexta(?:-feira)?|proximo sabado|proximo domingo|segunda(?:-feira)?|terca(?:-feira)?|quarta(?:-feira)?|quinta(?:-feira)?|sexta(?:-feira)?|sabado|domingo|dia\s+\d{1,2}[\/.\-]\d{1,2}(?:[\/.\-]\d{2,4})?|dia\s+\d{1,2}|\d{1,2}[\/.\-]\d{1,2}(?:[\/.\-]\d{2,4})?)\b/ig,' ')
+    .replace(/\b(?:as?\s*)?(?:[01]?\d|2[0-3])(?:h|:)(?:[0-5]\d)?\b/ig,' ')
+    .replace(/\b(?:para|na|no|às|as|em)\b/ig,' ').replace(/\s+/g,' ').trim();
+  if(!title || title.length<2){aiSay('Não identifiquei o nome do compromisso. Diga o título; não vou inventar um.');return}
+  const duplicate=events.find(e=>aiNorm(e.title)===aiNorm(title)&&e.date===date);
+  if(duplicate){aiSay(`Já existe um compromisso com esse título nessa data: ${aiDescribe(duplicate)}. Não criei outro.`);return}
+  const draft={id:'e'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),title,date,start:time,end:'',cat:aiCategory(title),prio:/urgente|muito importante|prioridade alta/.test(aiNorm(q))?'alta':'media',notes:'',done:false};
+  aiPendingCreate=draft;
+  aiSay(`Confira antes de salvar:\n• Compromisso: ${draft.title}\n• Data: ${parse(date).toLocaleDateString('pt-BR')}\n• Horário: ${time||'não informado'}\n• Categoria sugerida: ${cat(draft.cat).nome}\n\nResponda “sim” para salvar exatamente assim ou “não” para cancelar. Ainda não foi cadastrado.`);
+}
+function aiOverlap(date,time,ignoreId=null){
+  if(!time)return [];
+  const [h,m]=time.split(':').map(Number),mins=h*60+m;
+  return events.filter(e=>e.id!==ignoreId&&e.date===date&&e.start&&Math.abs((Number(e.start.slice(0,2))*60+Number(e.start.slice(3,5)))-mins)<60);
+}
+function aiPeriod(s){
+  const now=parse(today());
+  if(/\b(hoje)\b/.test(s))return [today(),today(),'hoje'];
+  if(/\b(amanha)\b/.test(s))return [iso(addDays(now,1)),iso(addDays(now,1)),'amanhã'];
+  if(/\b(depois de amanha)\b/.test(s))return [iso(addDays(now,2)),iso(addDays(now,2)),'depois de amanhã'];
+  if(/\b(fim de semana|final de semana)\b/.test(s)){
+    let d=now.getDay(),sat=addDays(now,(6-d+7)%7);if(d===6)sat=now;
+    return [iso(sat),iso(addDays(sat,1)),'neste fim de semana'];
+  }
+  if(/\b(proximos? 30 dias|proximo mes|este mes|mes atual)\b/.test(s))return [today(),iso(addDays(now,30)),'nos próximos 30 dias'];
+  if(/\b(semana|esta semana|nessa semana|essa semana|minha semana|proxima semana|semana que vem)\b/.test(s)){
+    let from=now;if(/\b(proxima semana|semana que vem)\b/.test(s)){from=addDays(now,7-now.getDay());}
+    return [iso(from),iso(addDays(from,6)),'nesta semana'];
+  }
+  const d=aiDateFrom(s);if(d)return [d,d,'nesse dia'];
+  return null;
+}
+async function aiHandle(raw){
+  const q=raw.trim(),s=aiNorm(q);if(!q)return;
+  if(aiPendingCreate){
+    if(/^(sim|confirmo|confirmar|pode salvar|salva|salvar)$/.test(s)){
+      const draft=aiPendingCreate;aiPendingCreate=null;
+      const duplicate=events.find(e=>aiNorm(e.title)===aiNorm(draft.title)&&e.date===draft.date);
+      if(duplicate){aiSay(`Não salvei: já existe um compromisso igual nessa data (${aiDescribe(duplicate)}).`);return}
+      events.push(draft);const ok=await save();
+      if(!ok){events=events.filter(e=>e.id!==draft.id);aiSay('Não consegui gravar no armazenamento. O compromisso não foi salvo. Tente novamente.');return}
+      selected=draft.date;cursor=parse(draft.date);render();aiSay(`Salvo com sucesso na sua agenda real:\n${aiDescribe(draft)}. Não acrescentei nenhuma informação além da que você confirmou.`);return;
+    }
+    if(/^(nao|cancela|cancelar|deixa|nao salva)$/.test(s)){aiPendingCreate=null;aiSay('Cadastro cancelado. Nenhum compromisso foi adicionado.');return}
+    aiSay('Estou aguardando sua confirmação do novo compromisso. Responda “sim” para salvar ou “não” para cancelar.');return;
+  }
+  if(aiPendingDelete){
+    if(/^(sim|confirmo|confirmar|pode excluir|pode apagar|exclua|apaga)$/.test(s)){
+      const e=events.find(x=>x.id===aiPendingDelete),before=JSON.stringify(events);events=events.filter(x=>x.id!==aiPendingDelete);aiPendingDelete=null;const ok=await save();if(!ok){events=JSON.parse(before);render();aiSay('Não consegui salvar a alteração. O compromisso foi mantido.');return}render();
+      aiSay(e?`Exclusão concluída. Removi “${e.title}” da sua agenda.`:'Esse compromisso já não está na agenda.');return;
+    }
+    if(/^(nao|cancela|cancelar|deixa)$/.test(s)){aiPendingDelete=null;aiSay('Certo. Cancelei a exclusão e mantive o compromisso.');return}
+    aiSay('Ainda estou aguardando sua confirmação: responda “sim” para excluir ou “não” para manter.');return;
+  }
+  if(/^(oi|ola|bom dia|boa tarde|boa noite|tudo bem|e ai)$/.test(s)){aiSay('Olá! Estou pronto para cuidar da sua agenda. Posso consultar datas, encontrar horários livres, criar e reorganizar compromissos, acompanhar pendências e identificar conflitos. Pode falar do seu jeito.');return}
+  if(/^(ajuda|help|comandos|o que voce faz|suas funcoes)$/.test(s)||s.includes('como voce funciona')){
+    aiSay(`Sou o organizador local da Nexus. Posso:
+
+• Consultar compromissos cadastrados
+• Criar eventos após sua confirmação
+• Localizar e reagendar compromissos
+• Concluir ou reabrir tarefas
+• Excluir com confirmação
+• Detectar conflitos entre horários cadastrados
+• Mostrar pendências e horários livres
+• Resumir sua agenda
+
+Não invento compromissos nem consulto informações que não estejam na sua agenda.`);return;
+  }
+  if(/\b(obrigad|valeu)\b/.test(s)){aiSay('Por nada! Sua agenda está pronta para ser organizada.');return}
+  if(/\b(que dia e hoje|qual a data|data de hoje|que horas sao|horas sao)\b/.test(s)){
+    const n=new Date();aiSay(`Hoje é ${longDate(n)}. Agora são ${pad(n.getHours())}:${pad(n.getMinutes())}.`);return;
+  }
+  if(/\b(quantos|quantas)\b/.test(s)&&/\b(compromissos|eventos|tarefas)\b/.test(s)){
+    const period=aiPeriod(s),arr=period?events.filter(e=>e.date>=period[0]&&e.date<=period[1]):events;
+    aiSay(`Você tem ${arr.length} compromisso(s)${period?' '+period[2]: ' cadastrados'}: ${arr.filter(e=>!e.done).length} pendente(s) e ${arr.filter(e=>e.done).length} concluído(s).`);return;
+  }
+  if(/\b(horario livre|horarios livres|quando posso|quando estou livre|disponibilidade|agenda livre)\b/.test(s)){
+    const date=aiDateFrom(s)||today(),busy=events.filter(e=>e.date===date&&e.start&&!e.done).sort(byTime);
+    const gaps=[];let cursorMin=8*60;for(const e of busy){const m=Number(e.start.slice(0,2))*60+Number(e.start.slice(3,5));if(m-cursorMin>=60)gaps.push(`${pad(Math.floor(cursorMin/60))}:${pad(cursorMin%60)}–${pad(Math.floor(m/60))}:${pad(m%60)}`);cursorMin=Math.max(cursorMin,m+60)}
+    if(18*60-cursorMin>=60)gaps.push(`${pad(Math.floor(cursorMin/60))}:${pad(cursorMin%60)}–18:00`);
+    aiSay(busy.length?`Para ${parse(date).toLocaleDateString('pt-BR')}, encontrei estes horários livres aproximados (considerando compromissos com horário e blocos de 1 hora):\n${gaps.length?gaps.join('\n'):'Não identifiquei uma janela livre de pelo menos 1 hora entre 08:00 e 18:00.'}\n\nCompromissos cadastrados:\n${busy.map(aiDescribe).join('\n')}`:`Não há compromissos com horário cadastrados para ${parse(date).toLocaleDateString('pt-BR')}. O dia parece livre na agenda.`);return;
+  }
+  if(/\b(conflito|conflitos|choque de horario|mesmo horario|sobreposicao)\b/.test(s)){
+    const groups={};events.filter(e=>e.start&&!e.done).forEach(e=>(groups[e.date]??=[]).push(e));
+    const clashes=[];Object.entries(groups).forEach(([d,a])=>{a.sort(byTime);for(let i=1;i<a.length;i++){const prev=a[i-1],end=prev.end||prev.start;if(a[i].start<=end)clashes.push(`${parse(d).toLocaleDateString('pt-BR')}: ${prev.title} (${prev.start}${prev.end?'–'+prev.end:''}) e ${a[i].title} (${a[i].start})`)}});
+    aiSay(clashes.length?'Encontrei possíveis conflitos de horário:\n'+clashes.join('\n'):'Não encontrei conflitos evidentes entre os horários cadastrados.');return;
+  }
+  if(/\b(organiza|organizar|planeja|planejar|prioriza|priorizar)\b/.test(s)&&/\b(semana|agenda|dia|tarefas|compromissos)\b/.test(s)){
+    const period=aiPeriod(s)||[today(),iso(addDays(parse(today()),6)),'próximos 7 dias'];
+    const arr=events.filter(e=>e.date>=period[0]&&e.date<=period[1]&&!e.done).sort((a,b)=>(a.prio==='alta'?-1:0)-(b.prio==='alta'?-1:0)||byTime(a,b));
+    if(!arr.length){aiSay(`Não há tarefas pendentes ${period[2]}. Sua agenda está livre nesse período.`);return;}
+    aiSay(`Vamos organizar ${period[2]}. Eu começaria pelas prioridades altas e depois seguiria a ordem dos horários:\n\n${arr.map((e,i)=>`${i+1}. ${aiDescribe(e)} · ${e.prio==='alta'?'prioridade alta':e.prio==='baixa'?'prioridade baixa':'prioridade média'}`).join('\n')}\n\nPosso também reagendar algum item se você me disser qual e o novo horário.`);return;
+  }
+  if(/\b(atrasad|vencid)\b/.test(s)){aiList(events.filter(e=>!e.done&&e.date<today()),'Boa notícia: você não tem compromissos atrasados.');return;}
+  if(/\b(pendencia|pendencias|pendente|pendentes|nao concluid|em aberto)\b/.test(s)){
+    const arr=events.filter(e=>!e.done&&e.date>=today()).sort(byTime);aiList(arr,'Não encontrei tarefas pendentes futuras.');return;
+  }
+  if(/\b(procurar|buscar|pesquisar|encontrar|quando e|quando sera|qual dia|tem algum|existe|localizar)\b/.test(s)){
+    const term=s.replace(/\b(procurar|buscar|pesquisar|encontrar|quando e|quando sera|qual dia|tem algum|existe|localizar|compromisso|evento|sobre|por favor|minha|meu|a|o|da|do)\b/g,' ').trim();
+    const arr=events.filter(e=>aiNorm(e.title+' '+e.notes).includes(term)||term.split(' ').filter(w=>w.length>2&&aiNorm(e.title+' '+e.notes).includes(w)).length>=Math.min(2,term.split(' ').filter(w=>w.length>2).length));
+    if(arr.length===1)aiSay(`Encontrei: ${aiDescribe(arr[0])}${arr[0].notes?'\nObservações: '+arr[0].notes:''}`);else aiList(arr,`Não encontrei compromisso relacionado a “${term}”.`);return;
+  }
+  if(/\b(excluir|exclui|apagar|apaga|remover|remova|deletar)\b/.test(s)){
+    const found=aiFindEvent(q);if(Array.isArray(found)){aiSay('Encontrei mais de um compromisso. Qual deles você quer excluir?\n'+found.map(e=>'• '+aiDescribe(e)).join('\n'));return;}
+    if(!found){aiSay('Não consegui identificar o compromisso. Diga uma parte do título, como aparece na agenda.');return;}
+    aiPendingDelete=found.id;aiSay(`Confirma a exclusão de “${found.title}”, marcado para ${parse(found.date).toLocaleDateString('pt-BR')}${found.start?' às '+found.start:''}? Responda “sim” ou “não”.`);return;
+  }
+  if(/\b(conclui|concluido|concluida|finalizei|terminei|feito|feita|marcar como concluido)\b/.test(s)){
+    const found=aiFindEvent(q);if(Array.isArray(found)){aiSay('Há mais de um resultado. Qual deles você concluiu?\n'+found.map(e=>'• '+aiDescribe(e)).join('\n'));return;}
+    if(found){const before=JSON.stringify(events);found.done=true;const ok=await save();if(!ok){events=JSON.parse(before);render();aiSay('Não consegui salvar a alteração. O compromisso continua como estava.');return}render();aiSay(`Concluído! Marquei “${found.title}” como finalizado.`);}else aiSay('Qual compromisso você concluiu? Diga o título para eu localizar.');return;
+  }
+  if(/\b(reabrir|desfazer|desmarcar|voltar para pendente|nao conclui)\b/.test(s)){
+    const found=aiFindEvent(q);if(found&&!Array.isArray(found)){const before=JSON.stringify(events);found.done=false;const ok=await save();if(!ok){events=JSON.parse(before);render();aiSay('Não consegui salvar a alteração. O compromisso continua como estava.');return}render();aiSay(`“${found.title}” voltou para a lista de pendências.`);}else aiSay('Não consegui identificar um único compromisso. Diga o título exato.');return;
+  }
+  if(/\b(mudar|muda|alterar|altera|reagendar|reagenda|transferir|passar para|remarcar|remarca)\b/.test(s)){
+    const found=aiFindEvent(q),date=aiDateFrom(q),time=aiTimeFrom(q);
+    if(Array.isArray(found)){aiSay('Encontrei mais de um compromisso. Qual deles você quer reagendar?\n'+found.map(e=>'• '+aiDescribe(e)).join('\n'));return;}
+    if(!found){aiSay('Qual compromisso você quer reagendar? Informe parte do título junto com a nova data.');return;}
+    if(!date&&!time){aiSay(`Encontrei “${found.title}”. Qual é a nova data ou horário?`);return;}
+    const newDate=date||found.date,newTime=time||found.start,clash=aiOverlap(newDate,newTime,found.id);
+    if(clash.length){aiSay(`Atenção: já existe um compromisso próximo desse horário: ${clash.map(aiDescribe).join('; ')}. Não alterei nada. Escolha outro horário.`);return;}
+    const before=JSON.stringify(events);found.date=newDate;if(time)found.start=time;const ok=await save();if(!ok){events=JSON.parse(before);render();aiSay('Não consegui salvar o reagendamento. Mantive a data e o horário anteriores.');return}selected=newDate;cursor=parse(newDate);render();aiSay(`Atualizado com sucesso: “${found.title}” ficou para ${parse(newDate).toLocaleDateString('pt-BR')}${found.start?' às '+found.start:''}.`);return;
+  }
+  if(/\b(adicionar|adiciona|adicione|criar|cria|crie|agendar|agenda|marcar|marca|marque|incluir|inclua|colocar|coloca|reservar|reserva|anotar|anota)\b/.test(s)){aiCreate(q);return;}
+  const period=aiPeriod(s);
+  if(period&&(/\b(tenho|agenda|compromissos|eventos|tarefas|mostra|mostrar|listar|quais|o que|pendentes|atrasados|meus|minha)\b/.test(s)||/^(hoje|amanha|minha semana|esta semana|essa semana|fim de semana)$/.test(s))){
+    let arr=events.filter(e=>e.date>=period[0]&&e.date<=period[1]);
+    if(/\b(pendente|pendentes|nao concluid|aberto|abertos)\b/.test(s))arr=arr.filter(e=>!e.done);
+    if(/\b(atrasad|vencid)\b/.test(s))arr=arr.filter(e=>!e.done&&e.date<today());
+    aiList(arr,`Sua agenda está livre ${period[2]}.`);return;
+  }
+  if(/\b(minha agenda|resumo|visao geral|visao do dia|como esta minha agenda)\b/.test(s)){
+    const t=today(),all=events.filter(e=>e.date>=t&&!e.done),done=events.filter(e=>e.done).length,late=events.filter(e=>!e.done&&e.date<t).length;
+    aiSay(`Raio-X da sua agenda:\n• ${events.length} compromisso(s) no total\n• ${all.length} futuro(s) pendente(s)\n• ${done} concluído(s)\n• ${late} atrasado(s)\n• ${events.filter(e=>!e.done&&e.prio==='alta').length} com prioridade alta\n\nVocê pode pedir “encontre horários livres”, “verifique conflitos” ou “organize minha semana”.`);return;
+  }
+  if(/\b(ola|oi|ajuda|agenda)\b/.test(s)){aiSay('Estou aqui para ajudar. Diga o que você quer fazer com sua agenda: consultar, criar, localizar, reagendar, concluir ou excluir um compromisso.');return;}
+  aiSay('Quero acertar exatamente o que você precisa. Posso ajudar com sua agenda, mas não entendi o pedido ainda. Tente explicar com suas palavras — por exemplo: “Tenho algo na sexta?”, “Encontre um horário livre amanhã” ou “Mude o ensaio para sábado às 16h”.');
+}
+$('#nxAiForm').addEventListener('submit',async e=>{
+  e.preventDefault();const q=aiInput.value.trim();if(!q)return;
+  aiSay(q,'user');aiInput.value='';await aiHandle(q);
+});
+document.querySelectorAll('[data-aiquick]').forEach(b=>b.addEventListener('click',async()=>{const q=b.dataset.aiquick;aiSay(q,'user');await aiHandle(q)}));
+
 /* Relógio */
 function tick(){
   const n=new Date();
@@ -695,5 +960,16 @@ tick();setInterval(tick,1000);
 boot();
 })();
 </script>
+
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./service-worker.js').catch(err => {
+      console.warn('Nexus Agenda: não foi possível ativar o modo offline.', err);
+    });
+  });
+}
+</script>
+
 </body>
 </html>
